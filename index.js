@@ -8,7 +8,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/create", (req, res) => {
-    // This will be the route for creating blog posts
+    res.render("create.ejs");
 });
 
 app.post("/create", (req, res) => {
