@@ -1,7 +1,13 @@
 import express from "express";
+import bodyParser from "body-parser";
 
 const app = express();
 const port = 3000;
+
+var titles = [];
+var posts = [];
+
+app.use(bodyParser.urlencoded({extended: true}));
 
 app.get("/", (req, res) => {
     res.render("index.ejs");
@@ -12,7 +18,11 @@ app.get("/create", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    // This will be the route for posting blog posts
+    let blogTitle = req.body["title"];
+    let blogPost = req.body["blog-post"];
+    titles.push(blogTitle);
+    posts.push(blogPost);
+    res.render("index.ejs", {titles: titles, posts: posts});
 });
 
 app.get("/edit", (req, res) => {
