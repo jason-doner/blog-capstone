@@ -1,16 +1,29 @@
+<%- include("partials/header.ejs") %>
+
 <form action="/" method="post">
     <div class="blog-form">
         <label for="title">Title:</label>
+        <% if (locals.title && locals.post) { %>
+            <input type="text" id="title" name="title" value=<%= title %> />
+        <% } else { %>
+            <input type="text" id="title" name="title" />
+        <% } %>
+
         <label id="body" for="body">Write your post:</label>
         <% if (locals.title && locals.post) { %>
-        <input type="text" id="title" name="title" value=<%= title %> />
-        <textarea name="body" rows="25" cols="100"><%= post %></textarea>
-        <input type="hidden" id="postIndex" name="postIndex" value="<%= postIndex %>"/>
+            <textarea name="body" rows="25" cols="100"><%= post %></textarea>
         <% } else { %>
-        <input type="text" id="title" name="title" />
-        <textarea name="body" rows="25" cols="100"></textarea>
-        <input type="hidden" id="postIndex" name="postIndex" value="-1"/>
+            <textarea name="body" rows="25" cols="100"></textarea>
         <% } %>
+
+        <% if (locals.title && locals.post) { %>
+            <input type="hidden" id="postIndex" name="postIndex" value="<%= postIndex %>"/>
+        <% } else { %>
+            <input type="hidden" id="postIndex" name="postIndex" value="-1"/>
+        <% } %>
+        
         <input type="submit" value="Create Post" />
     </div>
 </form>
+
+<%- include("partials/footer.ejs") %>

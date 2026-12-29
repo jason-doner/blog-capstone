@@ -1,0 +1,20 @@
+body {
+    background-color: #007d75;
+}
+
+h1, h2 {
+    color: white;
+    font-family: "Soria", serif;
+}
+
+p, label {
+    color: white;
+    font-family: "Josefin Sans", sans-serif;
+}
+
+.blog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 50vw;
+}
