@@ -1,9 +1,16 @@
-<form action="create" method="post">
+<form action="/" method="post">
     <div class="blog-form">
-        <label for="title">Title</label>
+        <label for="title">Title:</label>
+        <label id="body" for="body">Write your post:</label>
+        <% if (locals.title && locals.post) { %>
+        <input type="text" id="title" name="title" value=<%= title %> />
+        <textarea name="body" rows="25" cols="100"><%= post %></textarea>
+        <input type="hidden" id="postIndex" name="postIndex" value="<%= postIndex %>"/>
+        <% } else { %>
         <input type="text" id="title" name="title" />
-        <label id="blog-post" for="blog-post">Write your post:</label>
-        <textarea name="blog-post" rows="25" cols="100"></textarea>
+        <textarea name="body" rows="25" cols="100"></textarea>
+        <input type="hidden" id="postIndex" name="postIndex" value="-1"/>
+        <% } %>
         <input type="submit" value="Create Post" />
     </div>
 </form>
