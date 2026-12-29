@@ -36,6 +36,13 @@ app.post("/", (req, res) => {
     res.render("index.ejs", {titles: titles, posts: posts});
 });
 
+app.get("/delete", (req, res) => {
+    let index = req.query.postIndex;
+    titles.splice(index, 1);
+    posts.splice(index, 1);
+    res.render("index.ejs", {titles: titles, posts: posts});
+});
+
 app.listen(port, (req, res) => {
     console.log(`Listening on port ${port}.`);
 });

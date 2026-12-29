@@ -5,6 +5,6 @@
 <% for (let i = 0; i < posts.length; i++) { %>
     <h2><%= titles[i] %></h2>
     <p><%= posts[i] %></p>
-    <a href="/edit?postIndex=<%=i%>">Edit Post</a>
+    <a href="/edit?postIndex=<%=i%>">Edit Post</a> <a href="/delete?postIndex=<%=i%>">Delete Post</a>
 <% } %>
 <% } %>
