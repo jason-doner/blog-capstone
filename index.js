@@ -11,7 +11,7 @@ app.use(express.static("public"));
 app.use(bodyParser.urlencoded({extended: true}));
 
 app.get("/", (req, res) => {
-    res.render("index.ejs");
+    res.render("index.ejs", {titles: titles, posts: posts});
 });
 
 app.get("/create", (req, res) => {
@@ -37,11 +37,11 @@ app.post("/", (req, res) => {
     res.render("index.ejs", {titles: titles, posts: posts});
 });
 
-app.get("/delete", (req, res) => {
-    let index = req.query.postIndex;
+app.post("/delete/:index", (req, res) => {
+    let index = req.params.id;
     titles.splice(index, 1);
     posts.splice(index, 1);
-    res.render("index.ejs", {titles: titles, posts: posts});
+    res.redirect("/");
 });
 
 app.listen(port, (req, res) => {
